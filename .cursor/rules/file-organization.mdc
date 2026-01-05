@@ -1,0 +1,157 @@
+---
+description: "File naming conventions and organizational structure for all workspace files"
+globs: "context/**/*.md"
+alwaysApply: true
+---
+
+# File Organization Rules
+
+## Chronological File Naming Convention
+
+### REQUIRED: YYMMDD Prefix
+
+**ALL files MUST use YYMMDD prefix format**
+
+**Format**: `YYMMDD-descriptive-name.md`
+
+**Why**: Ensures chronological ordering in all file browsers and tools, making it easy to track the evolution of thinking over time.
+
+**Examples**:
+- ✅ `250105-market-segmentation-analysis.md`
+- ✅ `250105-pricing-strategy-discussion.md`
+- ✅ `250105-gtm-launch-planning.md`
+- ❌ `strategy-planning.md` (missing date prefix)
+- ❌ `2025-01-05-notes.md` (wrong date format - use YYMMDD not YYYY-MM-DD)
+- ❌ `notes.md` (missing date prefix)
+
+### Descriptive Suffixes
+
+Make file names searchable and self-documenting:
+
+**Good Examples**:
+- `250105-enterprise-sales-motion-framework.md`
+- `250105-customer-interview-acme-ceo.md`
+- `250105-competitive-analysis-competitor-x.md`
+- `250105-messaging-framework-session.md`
+
+**Bad Examples**:
+- `250105-notes.md` (too generic)
+- `250105-meeting.md` (not descriptive)
+- `250105-stuff.md` (meaningless)
+
+## Folder Structure
+
+```
+context/
+├── _sessions/      # Session-specific summaries (YYMMDD-topic.md)
+├── _workspace/     # Active concepts, paradigms, decisions
+└── _client_files/  # Client-related materials
+```
+
+### `context/_sessions/` - Session Summaries
+
+**Purpose**: Store session-specific summaries and conversation records
+
+**Naming**: `YYMMDD-topic-description.md`
+
+**CRITICAL RULE**: Session summaries MUST ONLY be created in this folder, never elsewhere
+
+**Examples**:
+- `250105-market-segmentation-discussion.md`
+- `250105-pricing-strategy-session.md`
+- `250105-competitive-positioning-workshop.md`
+
+**When to Use**:
+- After significant strategic conversations
+- Following planning sessions with decisions or insights
+- When collaborative workshops need documentation
+- When analysis work reaches a meaningful conclusion
+
+### `context/_workspace/` - Active Concepts
+
+**Purpose**: Store active concepts, paradigms, decisions, and evolving strategic frameworks
+
+**Naming Options**:
+
+1. **Descriptive names** (for ongoing documents):
+   - `paradigms.md`
+   - `decisions-log.md`
+   - `messaging-framework.md`
+   - `icp-definition.md`
+
+2. **Dated versions** (for versioned concepts):
+   - `250105-messaging-framework-v1.md`
+   - `250205-messaging-framework-v2.md`
+   - `250105-market-segmentation-v1.md`
+
+**When to Use**:
+- Documents that will evolve over time
+- Strategic frameworks that will be referenced repeatedly
+- Decision logs and paradigm documents
+- Reusable patterns and templates
+
+**Version Management**:
+- Update in place for minor refinements
+- Create new dated version for major strategic shifts
+- Mark old version as `status: superseded` with link to new version
+
+### `context/_client_files/` - Client Materials
+
+**Purpose**: Store client-provided materials, transcripts, research, competitive analysis
+
+**Naming**: `YYMMDD-source-description.md`
+
+**Examples**:
+- `250105-customer-interview-acme-ceo.md`
+- `250105-competitor-analysis-acme-corp.md`
+- `250105-market-research-gartner-report.md`
+- `250105-sales-call-transcript-enterprise-prospect.md`
+
+**When to Use**:
+- External documents from clients
+- Customer interview transcripts
+- Competitive intelligence gathered
+- Market research from external sources
+
+## File Lifecycle Management
+
+### Status Progression
+
+**Session Files** (`_sessions/`):
+1. `draft` → Session in progress
+2. `active` → Completed session, currently relevant
+3. `archived` → Historical record, no longer actively referenced
+
+**Workspace Files** (`_workspace/`):
+1. `draft` → Work in progress
+2. `active` → Current and in use
+3. `superseded` → Replaced by newer version (include link)
+4. `archived` → Historical reference
+
+**Client Files** (`_client_files/`):
+1. `active` → Currently relevant
+2. `archived` → Historical reference
+
+## File Maintenance
+
+- Review `related_files` links periodically to ensure they're current
+- Mark outdated concepts as `status: archived`
+- Create new versions rather than losing historical context
+- Use `status: superseded` with reference to replacement file
+
+## Linking Between Files
+
+Always use relative paths when linking files:
+
+```markdown
+This builds on our [messaging framework](context/_workspace/messaging-framework.md) 
+and references [previous session](context/_sessions/250103-positioning-discussion.md).
+```
+
+## Do Not Create
+
+- Files outside the `context/` folder structure (except root documentation)
+- Files without YYMMDD prefix
+- Duplicate files with same content
+- Files without proper metadata frontmatter
+- Generic files without strategic value

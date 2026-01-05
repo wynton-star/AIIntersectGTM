@@ -1,0 +1,425 @@
+---
+description: "Rules for managing external materials in context/_client_files/ folder"
+globs: "context/_client_files/**/*.md"
+alwaysApply: false
+---
+
+# Client Files Management Rules
+
+## Purpose of Client Files Folder
+
+The `context/_client_files/` folder contains **external materials** and **client-provided documents** that serve as reference and input for strategic work.
+
+**Key Characteristic**: These files are typically archival in nature and rarely modified after initial creation.
+
+## What Belongs in Client Files
+
+### DO Include
+
+- ✅ Interview transcripts from customer or stakeholder conversations
+- ✅ Client-provided documents (presentations, strategy docs, research)
+- ✅ Market research from external sources
+- ✅ Competitive analysis and intelligence gathered
+- ✅ Industry reports and studies
+- ✅ Customer feedback compilations
+- ✅ Sales call transcripts or summaries
+- ✅ Workshop materials from client-facilitated sessions
+- ✅ External data and research findings
+
+### DO NOT Include
+
+- ❌ Your strategy documents (those go in `_workspace/`)
+- ❌ Your session summaries (those go in `_sessions/`)
+- ❌ Your frameworks or paradigms (those go in `_workspace/`)
+- ❌ Your analysis outputs (those typically go in `_sessions/` or `_workspace/`)
+
+## File Naming Convention
+
+**Format**: `YYMMDD-source-description.md`
+
+### Good Examples
+
+- `250105-customer-interview-acme-ceo.md` - Clear source and subject
+- `250105-competitor-analysis-competitor-x.md` - Specific competitor
+- `250105-market-research-gartner-report.md` - Source and type
+- `250105-sales-call-transcript-enterprise-prospect.md` - Context clear
+- `250105-client-strategy-presentation.md` - Document type
+- `250105-customer-feedback-q4-compilation.md` - Timeframe and type
+
+### Bad Examples
+
+- `250105-interview.md` - Missing who/what
+- `250105-research.md` - Too generic
+- `250105-data.md` - Not descriptive
+- `acme-interview.md` - Missing date prefix
+
+## Common Client File Types
+
+### 1. Customer Interview Transcripts
+
+**Purpose**: Capture customer conversations for insight extraction
+
+**Naming**: `YYMMDD-customer-interview-[company-or-persona].md`
+
+**Typical Structure**:
+```markdown
+---
+date: 2025-01-05
+version: 1.0
+type: client
+source: "Customer Interview - Acme Corp CEO"
+related_files:
+  - context/_sessions/250105-interview-analysis.md
+status: active
+tags: [interview, customer-research, enterprise]
+---
+
+# Customer Interview: Acme Corp CEO
+
+## Interview Details
+- **Date**: January 5, 2025
+- **Participant**: John Smith, CEO
+- **Company**: Acme Corp
+- **Duration**: 45 minutes
+- **Format**: Video call
+
+## Context
+[Why this interview was conducted, what you hoped to learn]
+
+## Key Quotes
+> "Direct quote that's particularly insightful"
+
+## Main Themes
+1. Theme 1
+2. Theme 2
+
+## Pain Points Identified
+- Pain point 1 with context
+- Pain point 2 with context
+
+## Full Transcript
+[If applicable]
+```
+
+### 2. Competitive Intelligence
+
+**Purpose**: Document competitive research from external sources
+
+**Naming**: `YYMMDD-competitor-analysis-[competitor-name].md`
+
+**Contains**:
+- Competitor positioning and messaging
+- Feature/capability information
+- Pricing and packaging details
+- Target customers and market position
+- Strengths and weaknesses observed
+- Sources and references
+
+### 3. Market Research
+
+**Purpose**: Store external market research and reports
+
+**Naming**: `YYMMDD-market-research-[source-topic].md`
+
+**Contains**:
+- Market data and statistics
+- Trends and forecasts
+- Analyst perspectives
+- Source information and credibility notes
+
+### 4. Sales Call Summaries
+
+**Purpose**: Capture insights from prospect conversations
+
+**Naming**: `YYMMDD-sales-call-[company-or-type].md`
+
+**Contains**:
+- Call context and participants
+- Prospect questions and concerns
+- Objections raised
+- Requirements discussed
+- Next steps
+- Strategic implications
+
+### 5. Customer Feedback Compilations
+
+**Purpose**: Aggregate customer feedback from multiple sources
+
+**Naming**: `YYMMDD-customer-feedback-[segment-or-theme].md`
+
+**Contains**:
+- Compiled feedback by theme
+- Patterns observed
+- Feature requests
+- Pain points mentioned
+- Sources of feedback
+
+## Preservation vs. Processing
+
+**Client files preserve source material.**
+
+### The Flow
+
+1. **Preserve**: Raw or lightly processed external input → `_client_files/`
+2. **Analyze**: Your analysis and synthesis → `_sessions/`
+3. **Apply**: Strategic implications and actions → `_workspace/`
+
+### Example Flow
+
+```
+Customer interview happens
+  ↓
+1. Transcript in: context/_client_files/250105-interview-acme.md
+  ↓
+2. Analysis in: context/_sessions/250105-interview-analysis.md
+  ↓
+3. ICP updated: context/_workspace/icp-definition.md
+```
+
+## Processing External Materials
+
+### When Adding External Materials
+
+1. **Preserve Original**: Keep original content intact
+2. **Add Context**: Include metadata about source, date, purpose
+3. **Light Processing**: Format for readability, maintain fidelity
+4. **Link Forward**: Reference analysis or strategy work using this input
+
+### Fidelity Standards
+
+- Quote accurately
+- Preserve context and nuance
+- Don't over-interpret in the source file
+- Save interpretation for analysis files (`_sessions/`)
+- Note any limitations or caveats
+
+## Metadata Requirements
+
+### Standard Metadata
+
+```yaml
+---
+date: 2025-01-05
+version: 1.0
+type: client
+source: "Customer Name or Report Source"
+related_files: 
+  - context/_sessions/250105-analysis.md
+status: active
+tags: [interview, research, competitor]
+---
+```
+
+### Additional Fields for Client Files
+
+**source** (strongly recommended):
+```yaml
+source: "Customer Interview - Acme Corp CEO"
+source: "Gartner Market Report Q4 2024"
+source: "Internal Competitive Analysis"
+```
+
+**confidential** (if applicable):
+```yaml
+confidential: true
+sanitized: true
+access: "Internal strategy team only"
+```
+
+## Privacy and Confidentiality
+
+### Sanitization
+
+If working with sensitive information:
+- Use anonymized names ("Enterprise Customer A" vs. actual company)
+- Redact confidential details
+- Note in metadata: `confidential: sanitized`
+
+### Example
+
+```yaml
+---
+date: 2025-01-05
+type: client
+source: "Confidential Customer Interview"
+confidential: true
+sanitized: true
+access: "Internal only"
+tags: [interview, customer-research, confidential]
+---
+
+# Customer Interview: Enterprise SaaS Company A
+
+[Sanitized content...]
+```
+
+## Linking Client Files
+
+### Client Files Are INPUT to Strategic Work
+
+**From Session Files**:
+```markdown
+## Research Foundation
+
+This analysis builds on three customer interviews:
+- [Enterprise Customer A](context/_client_files/250103-interview-customer-a.md)
+- [Enterprise Customer B](context/_client_files/250104-interview-customer-b.md)
+- [Enterprise Customer C](context/_client_files/250105-interview-customer-c.md)
+```
+
+**From Workspace Files**:
+```markdown
+## Evidence Base
+
+Our ICP definition is validated by:
+- [Customer interview patterns](context/_client_files/250105-interview-themes.md)
+- [Market research data](context/_client_files/250103-gartner-report.md)
+```
+
+**Within Client Files** (linking related materials):
+```markdown
+## Related Materials
+- Follow-up to [previous interview](context/_client_files/250103-interview-same-company.md)
+- See also [competitive analysis](context/_client_files/250104-competitor-intel.md)
+```
+
+## File Lifecycle
+
+### Status Progression
+
+Client files typically:
+1. **active** - Currently relevant and being referenced
+2. **archived** - Historical reference, no longer actively used
+
+**Note**: Client files are rarely `superseded` since they're point-in-time source materials.
+
+### When to Archive
+
+Archive when:
+- Information becomes outdated (old market data)
+- Strategic context has significantly changed
+- No longer being referenced in active work
+
+**Important**: Don't delete—preserve for institutional memory.
+
+## Quality Standards
+
+### Structure
+
+Make content scannable:
+- Clear hierarchical organization
+- Use headings and subheadings appropriately
+- Bullet points for lists
+- Blockquotes for actual quotes
+- Tables for structured data
+
+### Context
+
+Provide sufficient context:
+- When was this created/received?
+- Who created or provided it?
+- What was the purpose?
+- What are the limitations?
+- How reliable is the source?
+
+### Documentation
+
+Complete documentation includes:
+- Source attribution
+- Date information
+- Context and background
+- Limitations or caveats
+- Links to related work
+
+## Common Patterns
+
+### Pattern: Customer Interview → Analysis → Strategy
+
+```
+1. Interview transcript: 
+   context/_client_files/250105-interview-acme.md
+
+2. Interview analysis session:
+   context/_sessions/250105-interview-insights.md
+
+3. ICP refinement:
+   context/_workspace/icp-definition.md (updated)
+```
+
+### Pattern: Competitive Research → Battlecard
+
+```
+1. Competitive intelligence gathering:
+   context/_client_files/250105-competitor-x-research.md
+
+2. Competitive analysis session:
+   context/_sessions/250105-competitive-strategy.md
+
+3. Battlecard creation:
+   context/_workspace/battlecard-competitor-x.md
+```
+
+### Pattern: Market Research → Strategy Pivot
+
+```
+1. External market report:
+   context/_client_files/250105-gartner-tam-report.md
+
+2. Market analysis session:
+   context/_sessions/250105-market-opportunity-analysis.md
+
+3. Strategic decision:
+   context/_workspace/decisions-log.md (entry added)
+```
+
+## Handling Different File Types
+
+### Transcripts
+
+- Include interview details (date, participant, duration)
+- Use blockquotes for direct quotes
+- Organize by themes or chronologically
+- Note any anonymization
+
+### Research Reports
+
+- Cite source and publication date
+- Include executive summary if available
+- Extract key data points
+- Note methodology and limitations
+- Link to original source if available
+
+### Feedback Compilations
+
+- Organize by theme or source
+- Include frequency of mentions
+- Note sentiment where applicable
+- Tag by customer segment
+- Link to specific customers if appropriate
+
+### Competitive Intel
+
+- Date-stamp information (changes quickly)
+- Cite sources for claims
+- Separate facts from interpretation
+- Note what's public vs. private information
+- Update when significant changes occur
+
+## Tips for Effective Client Files
+
+1. **Date Everything**: Use YYMMDD prefix religiously
+2. **Cite Sources**: Always document origin
+3. **Preserve Quotes**: Keep actual quotes intact, use blockquotes
+4. **Add Context**: Include situational context
+5. **Link Forward**: Connect to analysis and strategy work
+6. **Structure Well**: Make content easy to scan and reference
+7. **Complete Metadata**: Don't skip frontmatter fields
+8. **Note Limitations**: Document caveats or concerns
+9. **Maintain Fidelity**: Don't over-interpret source material
+10. **Think Forward**: How will this be used in analysis?
+
+## Remember
+
+Client files are the **raw materials** of strategic thinking. They provide the evidence and input that inform great GTM strategy.
+
+**Client files are source material. Sessions are analysis. Workspace is the strategy.**

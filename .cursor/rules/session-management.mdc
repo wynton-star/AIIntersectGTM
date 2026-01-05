@@ -1,0 +1,330 @@
+---
+description: "Rules for managing session files in context/_sessions/ folder"
+globs: "context/_sessions/**/*.md"
+alwaysApply: false
+---
+
+# Session Management Rules
+
+## Purpose of Sessions Folder
+
+The `context/_sessions/` folder contains **point-in-time records** of strategic conversations, planning sessions, and significant discussions.
+
+**Key Characteristic**: Session files remain static after creation (though they may be referenced in future sessions).
+
+## When to Create Session Files
+
+### DO Create Session Files
+
+Create a new session file when:
+- ✅ A significant strategic conversation concludes
+- ✅ A planning session produces decisions or insights
+- ✅ A workshop or collaborative session needs documentation
+- ✅ Analysis work reaches a meaningful conclusion point
+- ✅ Multiple strategic topics were discussed requiring record
+
+### DO NOT Create Session Files
+
+Skip session files for:
+- ❌ Brief clarifying questions or minor updates
+- ❌ Conversations without strategic content
+- ❌ Administrative or logistical discussions
+- ❌ Trivial interactions
+- ❌ Single quick answers
+
+## Session File Structure
+
+### Required Components
+
+Every session file should include:
+
+```markdown
+---
+date: YYYY-MM-DD
+version: 1.0
+type: session
+related_files: []
+status: active
+tags: []
+---
+
+# Session: [Topic Description]
+
+## Context
+Brief overview of what prompted this session and what we aimed to accomplish.
+
+## Key Discussion Points
+1. First major topic explored
+2. Second major topic explored
+3. Third major topic explored
+
+## Decisions Made
+- Decision 1 with brief rationale
+- Decision 2 with brief rationale
+
+## Strategic Insights
+- Key insight or learning from the session
+- Pattern or theme that emerged
+
+## Frameworks Applied
+- Which strategic frameworks were used
+- How they were applied to this situation
+
+## Action Items / Next Steps
+- [ ] Specific action item 1
+- [ ] Specific action item 2
+
+## Related Context
+- Link to relevant workspace files
+- Reference to previous sessions
+- Connection to ongoing strategic work
+
+## Evolution Notes
+How did this session advance our strategic thinking? What changed or became clearer?
+```
+
+### Optional Sections
+
+Add as relevant:
+- **Participants** (if multiple people involved)
+- **Duration** (if timing is relevant)
+- **Workshop Exercises** (activities or frameworks used)
+- **Customer Quotes** (if customer conversations)
+- **Competitive Intel** (if competitive analysis)
+- **Quantitative Analysis** (data or calculations)
+
+## Session File Naming
+
+**Format**: `YYMMDD-topic-description.md`
+
+### Good Examples
+- `250105-market-segmentation-discussion.md` - Clear topic
+- `250105-pricing-strategy-session.md` - Specific focus
+- `250105-competitive-positioning-workshop.md` - Activity type clear
+- `250105-gtm-launch-planning.md` - Initiative clear
+- `250105-enterprise-sales-motion-design.md` - Detailed and specific
+
+### Bad Examples
+- `250105-meeting.md` - Too generic
+- `250105-notes.md` - Not descriptive
+- `250105-session.md` - Meaningless
+- `notes-jan-5.md` - Wrong date format, no description
+
+## Linking Session Files
+
+### Link TO Session Files (from other files)
+
+From workspace files:
+```markdown
+This framework was developed during our 
+[positioning workshop](context/_sessions/250105-positioning-workshop.md).
+```
+
+From other session files:
+```markdown
+This builds on insights from our 
+[previous session](context/_sessions/250103-market-analysis.md).
+```
+
+### Link FROM Session Files (to other context)
+
+Session files should link to:
+
+**Workspace files** (frameworks applied or updated):
+```markdown
+## Related Context
+
+We applied the [messaging framework](context/_workspace/messaging-framework.md)
+and updated the [ICP definition](context/_workspace/icp-definition.md).
+```
+
+**Previous sessions** (continuity):
+```markdown
+This session continues work from 
+[last week's discussion](context/_sessions/250103-segmentation.md).
+```
+
+**Client files** (source material):
+```markdown
+Analysis based on:
+- [Customer interview A](context/_client_files/250104-interview-a.md)
+- [Competitor research](context/_client_files/250104-competitor-intel.md)
+```
+
+## Session Metadata Requirements
+
+### Type Field
+- Must be: `type: session`
+
+### Status Lifecycle
+
+Typical progression:
+1. `draft` - Session in progress or notes being finalized
+2. `active` - Completed session, currently relevant
+3. `archived` - Historical record, no longer actively referenced
+
+**Note**: Session files are rarely `superseded` since they're point-in-time records. New sessions don't replace old ones; they build on them.
+
+### Tags
+
+Use consistent tags:
+- **Topics**: `[gtm, positioning, messaging, pricing, etc.]`
+- **Activities**: `[workshop, analysis, planning, discussion]`
+- **Segments**: `[enterprise, smb, startup]`
+- **Stages**: `[discovery, evaluation, refinement]`
+
+Example:
+```yaml
+tags: [gtm, positioning, workshop, enterprise]
+```
+
+## Session vs Workspace Decision
+
+**Ask yourself**: "Will this content evolve and be updated over time?"
+
+### Session File (static)
+- Record of what was discussed
+- Decisions made with context
+- Point-in-time analysis
+- Historical record of thinking
+
+### Workspace File (evolving)
+- Framework that will be applied multiple times
+- Decision log that accumulates entries
+- Living paradigm document
+- Reusable strategic pattern
+
+**Example Flow**:
+1. Discussion happens → `_sessions/250105-messaging-discussion.md`
+2. Framework created → `_workspace/messaging-framework.md`
+3. Framework applied → `_sessions/250110-applying-messaging.md`
+4. Framework refined → Update `_workspace/messaging-framework.md`
+
+## Relationship with Workspace
+
+Session files often **CREATE** or **INFORM** workspace files:
+
+**Pattern 1: Creation**
+```
+Session discusses new framework 
+→ Session file documents discussion
+→ Workspace file contains the framework
+→ Both link to each other
+```
+
+**Pattern 2: Application**
+```
+Workspace contains framework
+→ Session applies framework to specific case
+→ Session documents application and results
+→ Insights may feed back to workspace refinement
+```
+
+**Pattern 3: Decision**
+```
+Session explores options and makes decision
+→ Session file captures full context
+→ Workspace decisions-log.md gets entry
+→ Both link to each other
+```
+
+## Quality Standards
+
+### Content Quality
+
+- **Specific**: Include concrete examples and details
+- **Contextual**: Explain why decisions were made
+- **Actionable**: Clear next steps and action items
+- **Linked**: Connect to related workspace concepts
+- **Scannable**: Use clear structure and formatting
+
+### Writing Style
+
+- Write for future readers who lack current context
+- Capture the "why" behind decisions, not just "what"
+- Include enough detail to understand rationale
+- Use strategic language appropriate to GTM planning
+- Make it easy to extract key takeaways
+
+### Metadata Completeness
+
+- Always include all required fields
+- Tag with relevant keywords for discovery
+- Link to all related context files
+- Update status as file lifecycle progresses
+
+## Common Patterns
+
+### Pattern: Strategic Workshop
+
+```markdown
+# Session: Enterprise Positioning Workshop
+
+## Context
+Three-hour working session to develop positioning for enterprise segment...
+
+## Workshop Structure
+1. Competitive alternatives mapping
+2. Unique differentiators identification
+3. Value articulation
+4. Target customer definition
+5. Category selection
+
+## Frameworks Applied
+- April Dunford's Obviously Awesome positioning framework
+
+## Output
+Created initial positioning statement (documented in workspace)
+
+## Related Context
+- Output: [Enterprise Positioning v1](context/_workspace/250105-enterprise-positioning-v1.md)
+```
+
+### Pattern: Analysis Session
+
+```markdown
+# Session: Win/Loss Analysis Q4 2024
+
+## Context
+Analysis of 25 closed opportunities to identify patterns...
+
+## Methodology
+MEDDIC framework applied to each opportunity...
+
+## Key Findings
+1. Win pattern: Strong champion + clear metrics
+2. Loss pattern: Procurement stalls without champion
+3. Competitor X wins on price in SMB segment
+
+## Strategic Implications
+- Need better champion identification in discovery
+- Focus enterprise where we win on value not price
+
+## Related Context
+- Updated: [Sales Process](context/_workspace/sales-process.md)
+- Created: [Competitor X Battlecard](context/_workspace/battlecard-competitor-x.md)
+```
+
+## File Maintenance
+
+### When to Archive
+
+Archive session files when:
+- Strategic context has significantly changed (pivot, new direction)
+- Historical record only, no longer referenced
+- Superseded by multiple newer sessions on same topic
+
+**Do NOT delete** - always preserve for institutional memory.
+
+### Review Frequency
+
+Periodically review recent sessions:
+- Are patterns emerging that should be codified in workspace?
+- Are frameworks being repeatedly discussed that need formal documentation?
+- Are decisions being made that should go in decisions log?
+
+## Remember
+
+Session files are the **breadcrumbs of strategic thinking**. They show the path traveled and enable continuity across time. Each session builds on previous context and contributes to workspace evolution.
+
+**Session files capture the journey. Workspace files capture the destination.**

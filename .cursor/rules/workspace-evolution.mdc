@@ -1,0 +1,427 @@
+---
+description: "Rules for managing living documents in context/_workspace/ folder"
+globs: "context/_workspace/**/*.md"
+alwaysApply: false
+---
+
+# Workspace Evolution Rules
+
+## Purpose of Workspace Folder
+
+The `context/_workspace/` folder contains **living documents** that evolve over time—active paradigms, frameworks, decisions, and ongoing strategic concepts.
+
+**Key Characteristic**: Workspace files are actively maintained, updated, and refined as strategic thinking matures.
+
+## What Belongs in Workspace
+
+### DO Include in Workspace
+
+- ✅ Strategic frameworks that will be applied repeatedly
+- ✅ Paradigms and principles that guide decision-making
+- ✅ Decision logs tracking strategic choices with rationale
+- ✅ Active concepts under development or regular evolution
+- ✅ Reusable patterns and templates for strategic work
+- ✅ Methodology documents for ongoing GTM processes
+- ✅ ICP definitions, positioning statements, messaging frameworks
+
+### DO NOT Include in Workspace
+
+- ❌ Point-in-time conversation records (those go in `_sessions/`)
+- ❌ Client-provided materials or external documents (those go in `_client_files/`)
+- ❌ One-time analysis that won't be updated (those go in `_sessions/`)
+- ❌ Code or technical documentation (this workspace is for strategy only)
+- ❌ Generic documents without ongoing strategic value
+
+## File Naming Approaches
+
+### Option 1: Descriptive Names (Recommended for Ongoing Documents)
+
+Use clear, descriptive names for documents that will be continuously updated:
+
+**Examples**:
+- `paradigms.md` - Core strategic paradigms
+- `decisions-log.md` - Running log of strategic decisions
+- `messaging-framework.md` - Active messaging framework
+- `icp-definition.md` - Ideal Customer Profile
+- `competitive-positioning.md` - Current competitive positioning
+- `sales-process.md` - Sales methodology and process
+- `prompt-patterns.md` - Reusable prompt templates
+
+**When to Use**: 
+- Single source of truth for a concept
+- Document will be updated in place over time
+- Latest version is always what's needed
+
+### Option 2: Dated Versions (For Versioned Concepts)
+
+Use YYMMDD prefix when creating versions of concepts that undergo major changes:
+
+**Examples**:
+- `250105-messaging-framework-v1.md` - First version
+- `250205-messaging-framework-v2.md` - Major revision
+- `250105-market-segmentation-v1.md` - Initial segmentation
+
+**When to Use**:
+- Major strategic shifts or pivots
+- Significant framework overhauls
+- Want to preserve historical context while moving forward
+- Need to reference old and new versions distinctly
+
+**Important**: Mark old version as `status: superseded` with link to new version.
+
+## When to Create Workspace Files
+
+### Creation Triggers
+
+Create new workspace file when:
+- A reusable framework emerges from strategic work
+- A pattern worth codifying and reusing appears
+- A set of principles or paradigms needs documentation
+- A decision log or tracking system is needed
+- A concept will be referenced and refined over time
+- Multiple sessions reference the same concept
+
+### Don't Force Creation
+
+Let workspace grow organically based on:
+- Patterns that actually emerge (not theoretical ones)
+- Frameworks that prove useful in practice
+- Concepts that need ongoing evolution
+- Decisions that require tracking
+
+## When to Update Workspace Files
+
+### Update Existing Files When
+
+- ✅ Strategic thinking evolves or deepens
+- ✅ New insights refine the framework
+- ✅ Additional examples or applications emerge
+- ✅ Feedback or results inform improvements
+- ✅ Minor refinements or additions
+- ✅ Clarifications based on usage
+
+### Update Metadata
+
+When updating content, also update:
+- `version`: Increment minor (1.1, 1.2) or major (2.0)
+- `date`: Set to date of last major update
+- `related_files`: Add new connections
+- Add version history note in document
+
+## When to Version (Create New File)
+
+### Create New Version When
+
+Major change indicators:
+- ✅ Fundamental strategic shift or pivot
+- ✅ Framework undergoes significant restructure
+- ✅ Paradigm changes substantially
+- ✅ Need to preserve old version for historical reference
+- ✅ Changes substantial enough to warrant separate document
+- ✅ Old and new approaches are distinctly different
+
+### Versioning Process
+
+1. **Create new dated file**: `YYMMDD-concept-name-v2.md`
+2. **Update old file status**: `status: superseded`
+3. **Add supersession link**: `superseded_by: context/_workspace/YYMMDD-concept-name-v2.md`
+4. **Link new to old**: Reference in version history
+5. **Update references**: Update other files that link to this concept
+
+## Common Workspace File Types
+
+### 1. Paradigms Document
+
+Core beliefs and mental models guiding strategy.
+
+**File**: `paradigms.md`
+
+**Contains**:
+- Foundational principles
+- Strategic beliefs
+- Mental models
+- How these guide decisions
+
+**Update Frequency**: Occasionally, when paradigms evolve
+
+### 2. Decisions Log
+
+Running record of strategic decisions.
+
+**File**: `decisions-log.md`
+
+**Contains**:
+- Chronological decision entries
+- Context and rationale for each
+- Trade-offs considered
+- Links to related sessions
+
+**Update Frequency**: After each major strategic decision
+
+**Structure**:
+```markdown
+## YYYY-MM-DD: Decision Title
+
+**Context**: [situation that prompted decision]
+
+**Decision**: [what was decided]
+
+**Rationale**: [why this was chosen]
+
+**Trade-offs**: [what was sacrificed or considered]
+
+**Related**: [links to sessions, other context]
+
+---
+
+[Next decision entry...]
+```
+
+### 3. Strategic Framework
+
+Reusable framework for specific activities.
+
+**Examples**: 
+- `messaging-framework.md`
+- `icp-definition.md`
+- `value-proposition-framework.md`
+
+**Contains**:
+- Framework structure and components
+- How to use/apply the framework
+- Examples and applications
+- Version history
+
+**Update Frequency**: As framework is refined through use
+
+### 4. Process/Methodology
+
+Ongoing process documentation.
+
+**Examples**:
+- `sales-process.md`
+- `customer-research-methodology.md`
+- `competitive-analysis-process.md`
+
+**Contains**:
+- Step-by-step process
+- Tools and templates
+- Best practices
+- Success criteria
+
+**Update Frequency**: As process is refined
+
+### 5. Reusable Patterns
+
+Templates and patterns for strategic work.
+
+**Example**: `prompt-patterns.md`
+
+**Contains**:
+- Template patterns
+- When to use each
+- Examples
+- Customization guidance
+
+**Update Frequency**: As new patterns emerge
+
+## Version History Tracking
+
+### Include in Each File
+
+Add version history section:
+
+```markdown
+## Version History
+
+### v2.1 (2025-01-15)
+- Added customer segment examples
+- Refined qualification criteria
+- Added links to recent sessions
+
+### v2.0 (2025-01-10)
+- Major restructure based on market feedback
+- Added competitive positioning section
+- Supersedes: context/_workspace/250105-framework-v1.md
+
+### v1.0 (2025-01-05)
+- Initial framework created
+- Based on: context/_sessions/250105-framework-session.md
+```
+
+## Linking and References
+
+### Workspace Files Should Be Actively Referenced
+
+**From Session Files**:
+```markdown
+We applied the [messaging framework](context/_workspace/messaging-framework.md) 
+to develop positioning for the enterprise segment.
+```
+
+**From Other Workspace Files**:
+```markdown
+This positioning builds on our [core paradigms](context/_workspace/paradigms.md) 
+and aligns with [decisions made](context/_workspace/decisions-log.md) about market focus.
+```
+
+**Within Workspace Files**:
+```markdown
+## Related Frameworks
+- [ICP Definition](context/_workspace/icp-definition.md)
+- [Value Proposition Framework](context/_workspace/value-prop-framework.md)
+- [Competitive Positioning](context/_workspace/competitive-positioning.md)
+```
+
+## Quality Standards for Workspace Files
+
+### Reusability
+
+Workspace files should be:
+- Generic enough to apply to multiple situations
+- Specific enough to be actionable
+- Well-structured for quick reference
+- Documented with examples and guidance
+
+### Clarity
+
+Write for:
+- Future readers who lack current context
+- Team members who need to understand and apply
+- Your future self reviewing months later
+
+Include:
+- Clear definitions and explanations
+- Examples and applications
+- Usage guidelines
+- When and how to apply
+
+### Actionability
+
+Provide:
+- Clear frameworks and structures
+- Specific examples and applications
+- Decision criteria and considerations
+- Templates and starting points
+
+### Evolution
+
+Document:
+- Version history showing evolution
+- What changed and why
+- Links to sessions that informed changes
+- Current status and next refinements
+
+## Status Management
+
+### Active Status Lifecycle
+
+- **draft** → When first creating, work in progress
+- **active** → Finalized and ready for use
+- **superseded** → Replaced by new version (include link)
+- **archived** → No longer current but kept for reference
+
+### Status Guidelines
+
+**Keep as `active`**:
+- Currently used frameworks
+- Living paradigm documents
+- Active decision logs
+- Processes in current use
+
+**Change to `superseded`**:
+- When creating new major version
+- Always include link to replacement
+- Keep file for historical reference
+
+**Change to `archived`**:
+- No longer relevant to current strategy
+- Framework no longer used
+- Paradigm no longer applies
+- Keep for institutional memory
+
+## Evolution Best Practices
+
+### Continuous Improvement
+
+Workspace files should improve through:
+- **Application**: Using frameworks in real strategic work
+- **Feedback**: Learning what works and what doesn't
+- **Refinement**: Incorporating new insights
+- **Expansion**: Adding depth and examples
+
+### Learning From Usage
+
+After applying a framework:
+- What worked well?
+- What was confusing?
+- What's missing?
+- How can it be improved?
+
+Update the workspace file with learnings.
+
+### Building Sophistication
+
+Workspace files should become:
+- More comprehensive over time
+- More nuanced with experience
+- More valuable with each use
+- More connected to other concepts
+
+## Relationship with Sessions
+
+### Common Patterns
+
+**Pattern 1: Framework Creation**
+```
+Session develops framework 
+→ Session file: 250105-framework-development.md
+→ Workspace file: messaging-framework.md
+→ Both link to each other
+```
+
+**Pattern 2: Framework Application**
+```
+Workspace contains framework
+→ Session applies to specific case: 250110-applying-framework.md
+→ Session documents results
+→ Workspace updated with learnings
+```
+
+**Pattern 3: Framework Evolution**
+```
+Multiple sessions use framework
+→ Pattern emerges across sessions
+→ Workspace file updated with pattern
+→ Or new version created if major change
+```
+
+## Workspace Growth Over Time
+
+### Early Stage (First Month)
+
+- Few files, mostly in draft
+- Basic frameworks emerging
+- Paradigms being established
+- Decision log starting
+
+### Growth Stage (Months 2-6)
+
+- More frameworks documented
+- Paradigms refined and proven
+- Decisions log filling out
+- Patterns emerging
+
+### Mature Stage (6+ Months)
+
+- Comprehensive framework library
+- Well-established paradigms
+- Rich decision history
+- Sophisticated, versioned concepts
+- High interconnection between files
+
+## Remember
+
+Workspace files are the **compounding returns of strategic thinking**. They capture and preserve what you learn, making future work faster, better, and more sophisticated.
+
+**Workspace files are your strategic assets—invest in their quality and maintenance.**

@@ -1,0 +1,224 @@
+---
+description: "Metadata standards and YAML frontmatter requirements for all markdown files"
+globs: "context/**/*.md"
+alwaysApply: true
+---
+
+# Metadata Standards
+
+## Required YAML Frontmatter
+
+**Every markdown file in the context system MUST include YAML frontmatter.**
+
+### Standard Template
+
+```yaml
+---
+date: YYYY-MM-DD
+version: X.X
+type: [session|concept|decision|paradigm|framework|analysis|client]
+related_files: 
+  - path/to/related/file.md
+  - path/to/another/file.md
+status: [active|archived|superseded|draft]
+tags: [relevant, topic, tags]
+---
+```
+
+## Field Definitions
+
+### date (REQUIRED)
+- **Format**: `YYYY-MM-DD` (ISO 8601)
+- **Meaning**: Creation date or last major update
+- **Example**: `date: 2025-01-05`
+
+### version (REQUIRED)
+- **Format**: Semantic versioning (Major.Minor)
+- **Usage**: 
+  - `1.0` for new files
+  - Increment minor (1.1, 1.2) for updates
+  - Increment major (2.0, 3.0) for significant changes
+- **Example**: `version: 1.2`
+
+### type (REQUIRED)
+- **Values**: `session`, `concept`, `decision`, `paradigm`, `framework`, `analysis`, `client`
+- **Definitions**:
+  - `session` - Conversation record from a specific work session
+  - `concept` - Strategic concept or idea that may evolve
+  - `decision` - Record of a strategic decision with rationale
+  - `paradigm` - Foundational framework or mental model
+  - `framework` - Reusable strategic tool or methodology
+  - `analysis` - Deep dive into market, competitor, or customer analysis
+  - `client` - External material from client sources
+
+### related_files (REQUIRED)
+- **Format**: Array of relative paths
+- **Usage**: Link to connected context files
+- **Can be empty**: `related_files: []` if no related files yet
+- **Example**:
+```yaml
+related_files:
+  - context/_workspace/messaging-framework.md
+  - context/_sessions/250103-previous-discussion.md
+```
+
+### status (REQUIRED)
+- **Values**: `active`, `archived`, `superseded`, `draft`
+- **Definitions**:
+  - `draft` - Work in progress, not yet finalized
+  - `active` - Current and relevant to ongoing work
+  - `archived` - Historical record, not currently active
+  - `superseded` - Replaced by a newer version (must link to replacement)
+
+### tags (REQUIRED)
+- **Format**: Array of keywords
+- **Usage**: Searchable keywords for discovery and filtering
+- **Can be empty**: `tags: []` if no tags
+- **Example**: `tags: [gtm, positioning, messaging, enterprise]`
+
+## Optional Fields
+
+### For Client Files
+
+```yaml
+source: "Customer Name or Report Source"
+confidential: true
+sanitized: true
+```
+
+### For Superseded Files
+
+```yaml
+superseded_by: context/_workspace/250205-new-version.md
+```
+
+### For Custom Needs
+
+```yaml
+author: "Team Member Name"
+summary: "One-line summary of content"
+```
+
+## Complete Examples
+
+### Session File
+
+```yaml
+---
+date: 2025-01-05
+version: 1.0
+type: session
+related_files: 
+  - context/_workspace/messaging-framework.md
+status: active
+tags: [messaging, positioning, workshop]
+---
+```
+
+### Workspace Framework File
+
+```yaml
+---
+date: 2025-01-05
+version: 2.1
+type: framework
+related_files:
+  - context/_sessions/250105-framework-development.md
+  - context/_workspace/icp-definition.md
+status: active
+tags: [framework, messaging, positioning]
+---
+```
+
+### Client File
+
+```yaml
+---
+date: 2025-01-05
+version: 1.0
+type: client
+source: "Customer Interview - Acme Corp CEO"
+related_files:
+  - context/_sessions/250105-interview-analysis.md
+status: active
+tags: [interview, customer-research, enterprise]
+---
+```
+
+### Superseded File
+
+```yaml
+---
+date: 2025-01-03
+version: 1.0
+type: framework
+related_files:
+  - context/_sessions/250103-initial-development.md
+status: superseded
+superseded_by: context/_workspace/250105-messaging-framework-v2.md
+tags: [messaging, framework, deprecated]
+---
+```
+
+## Validation Rules
+
+### Before Creating/Saving Any File
+
+✅ **MUST HAVE**:
+- YAML frontmatter enclosed in `---`
+- All required fields present
+- Valid values for type and status fields
+- Date in YYYY-MM-DD format
+- Version in X.X format
+
+❌ **INVALID**:
+- Missing frontmatter
+- Missing required fields
+- Invalid type or status values
+- Wrong date format (YYMMDD in filename, YYYY-MM-DD in metadata)
+- Missing closing `---` delimiter
+
+## Metadata Evolution
+
+### When to Update Metadata
+
+**Update `version`**:
+- Minor update (1.1, 1.2): Content refinement, additions
+- Major update (2.0, 3.0): Significant restructure or change
+
+**Update `date`**:
+- Set to date of last major update
+- Keep original date in version history section if desired
+
+**Update `status`**:
+- `draft` → `active`: When finalized
+- `active` → `superseded`: When replaced by new version
+- `active` → `archived`: When no longer current
+
+**Update `related_files`**:
+- Add new related files as connections emerge
+- Remove broken links
+- Keep historical connections for context
+
+**Update `tags`**:
+- Add tags as themes emerge
+- Standardize tags across related files
+- Use consistent tag vocabulary
+
+## Benefits of Complete Metadata
+
+With proper metadata, you enable:
+- **Discovery**: Find related files through tags and links
+- **Context**: Understand file purpose and status at a glance
+- **Evolution**: Track how concepts develop over time
+- **Relationships**: Navigate graph of interconnected knowledge
+- **Quality**: Maintain high standards and organization
+
+## Enforcement
+
+Claude AI should:
+- Always create files with complete metadata
+- Validate metadata before saving
+- Suggest metadata updates when updating old files
+- Use metadata to navigate and reference files
+- Link files using `related_files` field
